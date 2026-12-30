@@ -38,7 +38,9 @@ from cryptography.fernet import Fernet, InvalidToken
 
 BASE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = BASE_DIR / "public"
-ROOMS_FILE = BASE_DIR / "rooms.json"
+# Keep encrypted room state on a mounted persistent volume when deployed.
+DATA_DIR = Path(os.environ.get("WATERMUSIC_DATA_DIR", str(BASE_DIR))).expanduser()
+ROOMS_FILE = DATA_DIR / "rooms.json"
 
 
 def _watermusic_env(name: str, default: str = "") -> str:
